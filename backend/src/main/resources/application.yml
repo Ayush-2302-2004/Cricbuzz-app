@@ -1,0 +1,8 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:mysql://localhost:3306/krikbuzz}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:root}
+  jpa: {hibernate: {ddl-auto: validate}, open-in-view: false}
+app:
+  jwt-secret: ${JWT_SECRET:dev-only-secret-change-me-32-chars-min}

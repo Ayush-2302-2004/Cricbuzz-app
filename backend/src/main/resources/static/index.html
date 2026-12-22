@@ -1,0 +1,2 @@
+<!doctype html><meta name="viewport" content="width=device-width"><title>Krikbuzz Live</title><h1>Krikbuzz Live</h1><ul id="f" aria-live="polite"></ul>
+<script>new WebSocket(location.origin.replace('http','ws')+'/ws?matchId=demo&since=0').onmessage=e=>{const b=JSON.parse(e.data),li=document.createElement('li');li.textContent=`Inn ${b.innings} ${b.over}.${b.ball}: ${b.wicket?'WICKET':b.runs} ${b.extra||''}`;f.prepend(li)}</script>
