@@ -1,17 +1,16 @@
 import {useEffect,useState} from 'react';
-import  {Ball,Chat} from '../models/types';
-export function useMatch(matchId:string){
-  const [balls,setBalls]=useState<Ball[]>([]);   // current innings only
-  const [chats,setChats]=useState<Chat[]>([]);
+export function useMatch(matchId){
+  const [balls,setBalls]=useState([]);   // current innings only
+  const [chats,setChats]=useState([]);
   const [online,setOnline]=useState(false);
   useEffect(()=>{
-    let ws:WebSocket,timer:number,last=0,stop=false,delay=500;
+    let ws,timer,last=0,stop=false,delay=500;
     const connect=()=>{
       const scheme=location.protocol==='https:'?'wss':'ws';
       ws=new WebSocket(`${scheme}://${location.host}/ws?matchId=${matchId}&since=${last}`);
       ws.onopen=()=>{setOnline(true);delay=500;};
       ws.onmessage=e=>{
-        const b=JSON.parse(e.data) as Ball|Chat;
+        const b=JSON.parse(e.data);
         if(b.type==='chat'){setChats(p=>[...p.slice(-49),b]);return;}
         if(b.type!=='ball'||b.seq<=last)return;
         last=b.seq;
