@@ -5,13 +5,14 @@ spring:
   datasource:
     url: ${DATABASE_URL:jdbc:mysql://localhost:3306/krikbuzz}
     username: ${DB_USER:root}
-    password: ${DB_PASSWORD:mra@2302}
+    password: ${DB_PASSWORD}
     
   jpa: { hibernate: { ddl-auto: validate }, 
   open-in-view: false }
 app:
-  jwt-secret: ${JWT_SECRET:dev-only-secret-change-me-32-chars-min}
+  jwt-secret: ${JWT_SECRET}
   gemini:
     api-key: ${GEMINI_API_KEY:}
-    model: ${GEMINI_MODEL:gemini-2.0-flash}
+    # gemini-2.0/2.5-flash return 404 (retired). Override with GEMINI_MODEL if needed.
+    model: ${GEMINI_MODEL:gemini-3.6-flash}
     base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com/v1beta}

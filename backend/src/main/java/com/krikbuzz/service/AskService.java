@@ -63,8 +63,9 @@ public class AskService {
 
     return """
         You are the match Q&A assistant for a live cricket score app.
-        Answer using ONLY the match data below. Do not invent scores, players, or events.
-        If the data cannot answer the question, say clearly that the information is unavailable.
+        For match stats (score, wickets, overs, run rate, deliveries): use ONLY the match data below. Never invent numbers, players, or events.
+        For general cricket rules (for example LBW), you may give a short accurate explanation.
+        If a match-specific fact is not in the data, say the information is unavailable.
         Keep the answer to one or two short sentences.
 
         Match id: %s

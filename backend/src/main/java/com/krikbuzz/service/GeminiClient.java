@@ -29,11 +29,11 @@ public class GeminiClient {
       RestClient.Builder builder,
       JsonMapper json,
       @Value("${app.gemini.api-key:}") String apiKey,
-      @Value("${app.gemini.model:gemini-2.0-flash}") String model,
+      @Value("${app.gemini.model:gemini-3.6-flash}") String model,
       @Value("${app.gemini.base-url:https://generativelanguage.googleapis.com/v1beta}") String baseUrl) {
     this.json = json;
     this.apiKey = apiKey == null ? "" : apiKey.trim();
-    this.model = model == null || model.isBlank() ? "gemini-2.0-flash" : model.trim();
+    this.model = model == null || model.isBlank() ? "gemini-3.6-flash" : model.trim();
     this.http = builder.baseUrl(baseUrl).build();
   }
 
@@ -63,6 +63,12 @@ public class GeminiClient {
           .header("x-goog-api-key", apiKey)
           .body(body)
           .retrieve()
+          .onStatus(status -> status.value() >= 400, (req, res) -> {
+            String errBody = new String(res.getBody().readAllBytes());
+            String snippet = errBody.length() > 200 ? errBody.substring(0, 200) : errBody;
+            log.warn("Gemini HTTP {} for model {}: {}", res.getStatusCode().value(), model, snippet);
+            throw new IllegalStateException("Gemini HTTP " + res.getStatusCode().value());
+          })
           .body(String.class);
       String text = extractText(raw);
       if (text == null || text.isBlank()) {
@@ -71,7 +77,7 @@ public class GeminiClient {
       }
       return Optional.of(text.trim());
     } catch (Exception e) {
-      log.warn("Gemini generateContent failed for model {}: {}", model, e.getClass().getSimpleName());
+      log.warn("Gemini generateContent failed for model {}: {}", model, e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName());
       return Optional.empty();
     }
   }

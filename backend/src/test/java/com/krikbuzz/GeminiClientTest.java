@@ -13,7 +13,7 @@ import static org.springframework.test.web.client.response.MockRestResponseCreat
 
 class GeminiClientTest {
   @Test void notConfiguredWithoutKey() {
-    var client = new GeminiClient(RestClient.builder(), JsonMapper.shared(), "", "gemini-2.0-flash",
+    var client = new GeminiClient(RestClient.builder(), JsonMapper.shared(), "", "gemini-3.6-flash",
         "https://generativelanguage.googleapis.com/v1beta");
     assertFalse(client.isConfigured());
     assertTrue(client.generate("hi").isEmpty());
@@ -22,14 +22,14 @@ class GeminiClientTest {
   @Test void extractsTextAndSendsApiKeyHeader() {
     RestClient.Builder builder = RestClient.builder();
     MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
-    server.expect(requestTo("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent"))
+    server.expect(requestTo("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent"))
         .andExpect(method(org.springframework.http.HttpMethod.POST))
         .andExpect(header("x-goog-api-key", "test-key"))
         .andRespond(withSuccess("""
             {"candidates":[{"content":{"parts":[{"text":"Hello fan"}]}}]}
             """, MediaType.APPLICATION_JSON));
 
-    var client = new GeminiClient(builder, JsonMapper.shared(), "test-key", "gemini-2.0-flash",
+    var client = new GeminiClient(builder, JsonMapper.shared(), "test-key", "gemini-3.6-flash",
         "https://generativelanguage.googleapis.com/v1beta");
     assertEquals("Hello fan", client.generate("ping").orElseThrow());
     server.verify();
@@ -41,7 +41,7 @@ class GeminiClientTest {
     server.expect(anything())
         .andRespond(withSuccess("{\"candidates\":[]}", MediaType.APPLICATION_JSON));
 
-    var client = new GeminiClient(builder, JsonMapper.shared(), "test-key", "gemini-2.0-flash",
+    var client = new GeminiClient(builder, JsonMapper.shared(), "test-key", "gemini-3.6-flash",
         "https://generativelanguage.googleapis.com/v1beta");
     assertTrue(client.generate("ping").isEmpty());
   }

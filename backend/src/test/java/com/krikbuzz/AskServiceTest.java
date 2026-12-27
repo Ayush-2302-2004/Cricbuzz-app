@@ -50,7 +50,6 @@ class AskServiceTest {
   }
 
   @Test void blankQuestion() {
-    withInnings(List.of(ball(1, 1, true, false)));
     assertEquals("Please ask a question about the match.", ask.ask("demo", "  ").answer());
     verify(gemini, never()).generate(any());
   }
@@ -73,7 +72,7 @@ class AskServiceTest {
     when(gemini.isConfigured()).thenReturn(true);
     when(gemini.generate(anyString())).thenReturn(Optional.empty());
     assertEquals("I cannot answer that from the match data.",
-        ask.ask("demo", "Who is the top scorer?").answer());
+        ask.ask("demo", "Who is batting?").answer());
   }
 
   @Test void noBallsYet() {
