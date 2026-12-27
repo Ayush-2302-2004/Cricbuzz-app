@@ -10,14 +10,30 @@ import Board from './views/Board';
 const TABS=['Feed','Predict','Board','Chat','Ask'];
 
 export default function App(){
-  const {balls,chats,online}=useMatch('demo');
+  const {balls,chats,online,match,loadState,error,retry}=useMatch('demo');
   const [tab,setTab]=useState('Feed');
   const [token,setToken]=useState(()=>localStorage.getItem('token')??'');
   const logIn=(t)=>{localStorage.setItem('token',t);setToken(t);};
   const legal=balls.filter(b=>b.legal).length;
   const needsLogin=tab==='Predict'||tab==='Chat'||tab==='Ask';
+
+  if(loadState==='loading'){
+    return <main>
+      <p className="load-status" role="status">Loading demo match…</p>
+    </main>;
+  }
+
+  if(loadState==='error'){
+    return <main>
+      <div className="load-error" role="alert">
+        <p>{error||'Could not load the match.'}</p>
+        <button type="button" onClick={retry}>Retry</button>
+      </div>
+    </main>;
+  }
+
   return <main>
-    <Scoreboard balls={balls} online={online}/>
+    <Scoreboard balls={balls} online={online} title={match?.title}/>
     <nav>{TABS.map(t=><button key={t} aria-pressed={t===tab} onClick={()=>setTab(t)}>{t}</button>)}</nav>
     {tab==='Feed'&&<Feed balls={balls}/>}
     {tab==='Board'&&<Board/>}

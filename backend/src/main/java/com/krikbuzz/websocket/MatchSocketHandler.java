@@ -12,7 +12,9 @@ import java.util.*;
  private static class Client { WebSocketSession session; String matchId; long last; }
  private final Map<String,Client> clients=new HashMap<>();
  private final MatchService matches; private final JsonMapper json;
- public MatchSocketHandler(MatchService m,JsonMapper j){matches=m;json=j;}
+ public MatchSocketHandler(MatchService m,JsonMapper j){matches=m;json=j;
+    
+ }
  @Override public synchronized void afterConnectionEstablished(WebSocketSession s){
   var q=UriComponentsBuilder.fromUri(s.getUri()).build().getQueryParams();
   Client c=new Client();

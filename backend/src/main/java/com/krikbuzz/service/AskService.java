@@ -4,7 +4,11 @@ import com.krikbuzz.repository.BallRepository;
 import org.springframework.stereotype.Service;
 @Service public class AskService {
  private final BallRepository balls; private final ScoringService scoring; private final MatchService matches;
- public AskService(BallRepository b,ScoringService s,MatchService m){balls=b;scoring=s;matches=m;}
+ public AskService(BallRepository b,
+    ScoringService s,
+    MatchService m){
+        balls=b;scoring=s;matches=m;
+    }
  public AskResponse ask(String matchId,String question){
   matches.require(matchId);
   var last=balls.findTopByMatchIdOrderBySeqDesc(matchId).orElse(null);
